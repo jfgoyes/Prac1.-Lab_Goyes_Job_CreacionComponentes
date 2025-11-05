@@ -1,0 +1,29 @@
+<h1>
+  <app-progress-bar [progress]="counterProgress"></app-progress-bar>
+  
+  <app-timer-controls
+    (play)="onPlay()"
+    (pause)="onPause()"
+    (reset)="onReset()">
+  </app-timer-controls>
+  
+  <app-countdown #countdown 
+    [init]="totalCountdown" 
+    (onDecrease)="updateProgress($event)" 
+    (onComplete)="countdownFinished()">
+  </app-countdown>
+  
+  <app-progress-status
+    [currentProgress]="counterProgress"
+    [currentCountdown]="currentTime"
+    [totalCountdown]="totalCountdown">
+  </app-progress-status>
+  
+  <div class="initInput">
+    <label for="totalCountdown">Inicia en: </label>
+    <input type="text" id="totalCountdown" [(ngModel)]="totalCountdown">
+  </div>
+  
+  <button (click)="countdown.startCountdown(); counterProgress=0">Reiniciar</button>
+</h1>
+

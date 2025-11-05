@@ -1,0 +1,8 @@
+<div class="status-container">
+    <h3>Estado del Progreso</h3>
+    <div class="progress-info">
+        <div>Progreso: {{ currentProgress.toFixed(1) }}%</div>
+        <div>Tiempo: {{ currentCountdown }}/{{ totalCountdown }}s</div>
+        <div>Estado: {{ getStatusMessage() }}</div>
+    </div>
+</div>
